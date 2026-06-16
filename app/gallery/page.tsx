@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 export default async function GalleryPage() {
   const images = await prisma.galleryImage.findMany({ orderBy: { createdAt: "desc" } });
 
+  
   return (
     <div className="p-8">
       <h1 className="text-3xl font-bold mb-6">Gallery</h1>
