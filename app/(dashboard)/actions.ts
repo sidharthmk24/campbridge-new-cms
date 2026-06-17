@@ -68,11 +68,31 @@ export async function createGalleryImage(formData: FormData) {
 }
 
 export async function createAchievement(formData: FormData) {
+  const file = formData.get("imageFile") as File | null;
+  let imageUrl = formData.get("image") as string || "/images/about/story.png";
+
+  if (file && file.size > 0) {
+    const bytes = await file.arrayBuffer();
+    const buffer = Buffer.from(bytes);
+
+    const frontendPublicPath = path.join(process.cwd(), "..", "campbridge", "public", "images", "achievements");
+    const filename = `${Date.now()}-${file.name.replace(/\s+/g, '-')}`;
+
+    await fs.mkdir(frontendPublicPath, { recursive: true }).catch(() => {});
+    await fs.writeFile(path.join(frontendPublicPath, filename), buffer).catch((err) => console.error("Frontend write failed:", err));
+
+    const cmsPublicPath = path.join(process.cwd(), "public", "images", "achievements");
+    await fs.mkdir(cmsPublicPath, { recursive: true }).catch(() => {});
+    await fs.writeFile(path.join(cmsPublicPath, filename), buffer).catch(() => {});
+
+    imageUrl = `/images/achievements/${filename}`;
+  }
+
   await prisma.achievement.create({
     data: {
       title: formData.get("title") as string,
-      description: formData.get("description") as string,
-      image: formData.get("image") as string || "/images/about/story.png"
+      description: (formData.get("description") as string) || "",
+      image: imageUrl,
     }
   });
   revalidatePath("/student-achievement");
@@ -82,7 +102,8 @@ export async function createTestimonial(formData: FormData) {
   await prisma.testimonial.create({
     data: {
       text: formData.get("text") as string,
-      author: formData.get("author") as string
+      author: formData.get("author") as string,
+      rating: Number(formData.get("rating") ?? 5),
     }
   });
   revalidatePath("/testimonials");

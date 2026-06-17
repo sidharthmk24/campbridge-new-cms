@@ -16,7 +16,6 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans), 'Inter', sans-serif;
-  --font-display: var(--font-display), 'Playfair Display', serif;
 }
 
 *, *::before, *::after {
@@ -28,20 +27,23 @@ html {
 }
 
 body {
-  background: var(--background) !important;
-  color: var(--foreground) !important;
+  background: var(--background);
+  color: var(--foreground);
   font-family: var(--font-sans), 'Inter', Arial, sans-serif;
   min-height: 100vh;
 }
 
-/* ── Input & Form Styles ── */
-input, textarea, select {
+/* ── Input & Form Styles (dashboard only — login inputs stay dark) ── */
+.cms-dashboard input,
+.cms-dashboard textarea,
+.cms-dashboard select {
   background-color: #ffffff !important;
   color: #1e293b !important;
   border-color: #e2e8f0;
 }
 
-input::placeholder, textarea::placeholder {
+.cms-dashboard input::placeholder,
+.cms-dashboard textarea::placeholder {
   color: #94a3b8;
 }
 
@@ -65,3 +67,20 @@ input::placeholder, textarea::placeholder {
   background: #cbd5e1;
   border-radius: 3px;
 }
+
+/* ── Login page animations ── */
+@keyframes orb-float {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(30px, -20px) scale(1.08); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+.animate-orb        { animation: orb-float 8s ease-in-out infinite alternate; }
+.animate-orb-delay1 { animation: orb-float 8s ease-in-out infinite alternate; animation-delay: -3s; }
+.animate-orb-delay2 { animation: orb-float 8s ease-in-out infinite alternate; animation-delay: -6s; }
+.animate-shake      { animation: shake 0.4s ease; }

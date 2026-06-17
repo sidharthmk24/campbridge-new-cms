@@ -1,4 +1,4 @@
-import { createFaculty, deleteRecord } from "@/app/actions";
+import { createFaculty, deleteRecord } from "@/app/(dashboard)/actions";
 import { prisma } from "@/lib/prisma";
 
 export default async function FacultyShowcasePage() {
@@ -47,3 +47,4 @@ export default async function FacultyShowcasePage() {
     </div>
   );
 }
+

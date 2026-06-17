@@ -1,4 +1,4 @@
-import { createNotice, deleteRecord } from "@/app/actions";
+import { createNotice, deleteRecord } from "@/app/(dashboard)/actions";
 import { prisma } from "@/lib/prisma";
 
 export default async function NoticeBoardPage() {
@@ -45,3 +45,4 @@ export default async function NoticeBoardPage() {
     </div>
   );
 }
+

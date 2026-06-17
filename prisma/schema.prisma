@@ -35,6 +35,7 @@ model Testimonial {
   id        Int      @id @default(autoincrement())
   text      String   @db.Text
   author    String
+  rating    Int      @default(5)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
@@ -48,4 +49,15 @@ model Faculty {
   image       String
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+
+model AdmissionEnquiry {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  phone     String
+  subject   String
+  message   String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

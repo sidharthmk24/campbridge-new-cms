@@ -1,4 +1,4 @@
-import { createGalleryImage, deleteRecord } from "@/app/actions";
+import { createGalleryImage, deleteRecord } from "@/app/(dashboard)/actions";
 import { prisma } from "@/lib/prisma";
 
 export default async function GalleryPage() {
@@ -41,3 +41,4 @@ export default async function GalleryPage() {
     </div>
   );
 }
+
