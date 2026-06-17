@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getIronSession } from "iron-session";
+import { unsealData } from "iron-session";
 import { sessionOptions, SessionData } from "@/lib/session";
 
 export async function middleware(req: NextRequest) {
@@ -13,17 +13,33 @@ export async function middleware(req: NextRequest) {
     return NextResponse.next();
   }
 
-  // Check session
-  const response = NextResponse.next();
-  const session = await getIronSession<SessionData>(req, response, sessionOptions);
+  // Get session cookie value
+  const sessionCookie = req.cookies.get("cambridge_cms_session")?.value;
 
-  if (!session.isLoggedIn) {
+  if (!sessionCookie) {
     const loginUrl = new URL("/login", req.url);
     loginUrl.searchParams.set("from", pathname);
     return NextResponse.redirect(loginUrl);
   }
 
-  return response;
+  try {
+    const session = await unsealData<SessionData>(sessionCookie, {
+      password: sessionOptions.password,
+    });
+
+    if (!session.isLoggedIn) {
+      const loginUrl = new URL("/login", req.url);
+      loginUrl.searchParams.set("from", pathname);
+      return NextResponse.redirect(loginUrl);
+    }
+  } catch (error) {
+    // If decryption fails, the cookie is invalid/forged
+    const loginUrl = new URL("/login", req.url);
+    loginUrl.searchParams.set("from", pathname);
+    return NextResponse.redirect(loginUrl);
+  }
+
+  return NextResponse.next();
 }
 
 export const config = {
@@ -37,3 +53,4 @@ export const config = {
     "/((?!_next/static|_next/image|favicon.ico|icon.png).*)",
   ],
 };
+
